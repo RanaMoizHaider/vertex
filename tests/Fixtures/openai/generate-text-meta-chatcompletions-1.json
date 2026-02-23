@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-meta1",
+  "object": "chat.completion",
+  "created": 1700000005,
+  "model": "meta/llama-4-scout-17b-16e-instruct-maas",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "I am Llama, an AI assistant created by Meta."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8,
+    "completion_tokens": 12,
+    "total_tokens": 20
+  }
+}

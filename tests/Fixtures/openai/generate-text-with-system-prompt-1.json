@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-def456",
+  "object": "chat.completion",
+  "created": 1700000001,
+  "model": "mistral-medium-3",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "I am Prism, a helpful AI assistant created by echolabs."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 20,
+    "completion_tokens": 14,
+    "total_tokens": 34
+  }
+}

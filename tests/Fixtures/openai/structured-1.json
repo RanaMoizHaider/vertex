@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-struct1",
+  "object": "chat.completion",
+  "created": 1700000004,
+  "model": "mistral-medium-3",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"weather\":\"45 degrees and cold\",\"coat_required\":true}"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 50,
+    "completion_tokens": 20,
+    "total_tokens": 70
+  }
+}

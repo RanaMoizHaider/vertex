@@ -1,0 +1,21 @@
+{
+  "id": "chatcmpl-tool2",
+  "object": "chat.completion",
+  "created": 1700000003,
+  "model": "mistral-medium-3",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "The weather in Detroit is 45\u00b0 and cold. You should wear a coat."
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 70,
+    "completion_tokens": 18,
+    "total_tokens": 88
+  }
+}
