@@ -126,11 +126,11 @@ class MessageMap
         $cacheType = data_get($providerOptions, 'cacheType');
 
         $content = [];
-
         if (isset($message->additionalContent['messagePartsWithCitations'])) {
             throw new PrismException('Anthropic: Citations are not yet supported by Anthropic on Vertex.');
-        } elseif ($message->content !== '' && $message->content !== '0') {
+        }
 
+        if ($message->content !== '' && $message->content !== '0') {
             $content[] = array_filter([
                 'type' => 'text',
                 'text' => $message->content,

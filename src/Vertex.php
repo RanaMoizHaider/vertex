@@ -148,19 +148,6 @@ class Vertex extends Provider
         );
     }
 
-    protected function handleResponseErrors(RequestException $e): never
-    {
-        [$errorType, $errorMessage] = self::extractError($e->response->json(), $e->response->body());
-
-        throw PrismException::providerRequestErrorWithDetails(
-            provider: 'Vertex',
-            statusCode: $e->response->getStatusCode(),
-            errorType: $errorType,
-            errorMessage: $errorMessage,
-            previous: $e
-        );
-    }
-
     /**
      * Extract error type and message from a Vertex AI response.
      *
@@ -233,6 +220,19 @@ class Vertex extends Provider
         }
 
         return [$errorType, $errorMessage];
+    }
+
+    protected function handleResponseErrors(RequestException $e): never
+    {
+        [$errorType, $errorMessage] = self::extractError($e->response->json(), $e->response->body());
+
+        throw PrismException::providerRequestErrorWithDetails(
+            provider: 'Vertex',
+            statusCode: $e->response->getStatusCode(),
+            errorType: $errorType,
+            errorMessage: $errorMessage,
+            previous: $e
+        );
     }
 
     /**

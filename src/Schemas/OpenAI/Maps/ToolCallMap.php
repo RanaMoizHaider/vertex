@@ -17,7 +17,7 @@ class ToolCallMap
         return array_map(fn (array $toolCall): ToolCall => new ToolCall(
             id: data_get($toolCall, 'id', ''),
             name: data_get($toolCall, 'function.name', ''),
-            arguments: json_decode(data_get($toolCall, 'function.arguments', '{}'), true) ?? [],
+            arguments: json_decode((string) data_get($toolCall, 'function.arguments', '{}'), true) ?? [],
         ), $toolCalls);
     }
 }

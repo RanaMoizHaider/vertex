@@ -58,13 +58,11 @@ class FixtureResponse
                 return preg_match('/^'.preg_quote($filename, '/').'-\d+/', $file);
             })
             ->map(fn ($filename): string => dirname(static::filePath($name)).'/'.$filename)
-            ->map(function ($filePath) use ($headers) {
-                return Http::response(
-                    file_get_contents($filePath),
-                    200,
-                    $headers
-                );
-            });
+            ->map(fn ($filePath) => Http::response(
+                file_get_contents($filePath),
+                200,
+                $headers
+            ));
 
         Http::fake([
             $requestPath => Http::sequence($responses->toArray()),
