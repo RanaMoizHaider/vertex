@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Prism\Vertex;
 
+use Google\Auth\ApplicationDefaultCredentials;
 use Google\Auth\Credentials\ServiceAccountCredentials;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\RequestException;
@@ -270,6 +271,11 @@ class Vertex extends Provider
             return $client->withToken($this->resolveAccessToken());
         }
 
+        // No explicit credentials: use ADC for Standard mode (GCE, gcloud, GOOGLE_APPLICATION_CREDENTIALS)
+        if (($this->apiKey === null || $this->apiKey === '') && ! $this->isExpressMode()) {
+            return $client->withToken($this->resolveAccessToken());
+        }
+
         return $client;
     }
 
@@ -321,20 +327,36 @@ class Vertex extends Provider
             );
         }
 
-        $path = $this->credentials ?? '';
+        if ($this->credentials !== null && $this->credentials !== '') {
+            if (! is_file($this->credentials)) {
+                throw new PrismException(
+                    "Vertex AI credentials file not found: {$this->credentials}"
+                );
+            }
 
-        if (! is_file($path)) {
-            throw new PrismException(
-                "Vertex AI credentials file not found: {$path}"
+            $credentials = new ServiceAccountCredentials(
+                scope: 'https://www.googleapis.com/auth/cloud-platform',
+                jsonKey: json_decode((string) file_get_contents($this->credentials), true),
             );
+        } else {
+            try {
+                $credentials = ApplicationDefaultCredentials::getCredentials(
+                    'https://www.googleapis.com/auth/cloud-platform'
+                );
+            } catch (\DomainException $e) {
+                throw new PrismException('Vertex AI: No credentials configured. Either set a credentials file path, set the GOOGLE_APPLICATION_CREDENTIALS environment variable, '
+                .'run "gcloud auth application-default login", or deploy on Google Cloud with an attached service account. '
+                .'See https://cloud.google.com/docs/authentication/external/set-up-adc', $e->getCode(), previous: $e);
+            }
         }
 
-        $credentials = new ServiceAccountCredentials(
-            scope: 'https://www.googleapis.com/auth/cloud-platform',
-            jsonKey: json_decode((string) file_get_contents($path), true),
-        );
-
         $token = $credentials->fetchAuthToken();
+
+        if (! isset($token['access_token']) || $token['access_token'] === '') {
+            throw new PrismException(
+                'Vertex AI: Failed to obtain access token from credentials. The token response did not contain an access_token.'
+            );
+        }
 
         return $token['access_token'];
     }
