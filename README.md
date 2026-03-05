@@ -30,8 +30,8 @@ Add the following to your Prism configuration (`config/prism.php`):
 'vertex' => [
     'project_id'  => env('VERTEX_PROJECT_ID'),
     'location'    => env('VERTEX_LOCATION', 'us-central1'),
+    // Auth - choose one (or omit both to use Application Default Credentials):
     'credentials' => env('VERTEX_CREDENTIALS'), // path to service-account.json
-    // OR use api_key instead of credentials:
     // 'api_key' => env('VERTEX_API_KEY'),
 ],
 ```
@@ -204,13 +204,30 @@ Prism::structured()
 
 ## Authentication
 
-### Service Account (recommended for production)
-
-Set the `credentials` config option to the path of your service account JSON key file. The package uses [`google/auth`](https://github.com/googleapis/google-auth-library-php) to obtain a Bearer token automatically.
-
 ### API Key
 
 Set the `api_key` config option. The key is sent as a `?key=` query parameter on every request. This works for both Standard and Express modes.
+
+### Service Account JSON file
+
+Set the `credentials` config option to the path of your service account JSON key file. The package uses [`google/auth`](https://github.com/googleapis/google-auth-library-php) to obtain a Bearer token automatically.
+
+### Application Default Credentials (ADC)
+
+When neither `credentials` nor `api_key` are set in Standard mode, the package automatically uses [Application Default Credentials](https://cloud.google.com/docs/authentication/external/set-up-adc). This is the recommended approach for code running on Google Cloud Platform, no credentials need to be configured at all.
+
+ADC resolves credentials in this order:
+1. `GOOGLE_APPLICATION_CREDENTIALS` environment variable (path to a JSON key file)
+2. `gcloud auth application-default login` (local development)
+3. Attached service account (GCE, GKE, Cloud Run, Cloud Functions, etc.)
+
+```php
+'vertex' => [
+    'project_id' => env('VERTEX_PROJECT_ID'),
+    'location'   => env('VERTEX_LOCATION', 'us-central1'),
+    // no api_key or credentials - ADC handles auth automatically
+],
+```
 
 ### Per-Provider Config Overrides
 
